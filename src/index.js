@@ -9,23 +9,24 @@ window.showLogin = showLogin;
 // Initialize the game when the page loads
 document.addEventListener('DOMContentLoaded', async () => {
   const loader = document.getElementById('loader');
+  const welcomeScreen = document.getElementById('welcome-screen');
   
   try {
     console.log('Starting game initialization...');
-    // Initialize the game
+    
+    // Initialize the game (but don't show login screen yet - wait for welcome screen tap)
     await initGame();
     console.log('Game initialization complete');
     
-    // Hide loader
+    // Hide loader but keep welcome screen active
     if (loader) {
-      loader.remove();
+      loader.style.display = 'none';
     }
+    
   } catch (error) {
     console.error('Error initializing game:', error);
     if (loader) {
       loader.innerHTML = '<p>Error loading quiz. Please try again.</p>';
     }
-    // Also show an alert for visibility
-    alert('Error initializing game: ' + error.message);
   }
 });

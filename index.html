@@ -2,18 +2,31 @@
 <html>
 <head>
     <title>Simple Quiz Game</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <div class="bg"></div>
+    <div class="bg bg2"></div>
+    <div class="bg bg3"></div>
     <div id="app">
+        <!-- WELCOME SCREEN -->
+        <div id="welcome-screen" class="screen active">
+            <div class="welcome-content">
+                <h1>Welcome! 👋</h1>
+                <p>Tap anywhere to continue</p>
+            </div>
+        </div>
+        
         <!-- LOADING SCREEN -->
-        <div id="loader" class="loader">
+        <div id="loader" class="screen">
             <p>Loading quiz…</p>
         </div>
         
         <!-- LOGIN SCREEN -->
-        <div id="login-screen" class="screen active">
+        <div id="login-screen" class="screen">
             <h1>🌍 Quick Quiz</h1>
+            <p style="font-size: 1.2em; margin: 20px 0;">Let's see how well you know these games!</p>
+            <p style="margin-bottom: 20px;">Please enter your name here and continue:</p>
             <input type="text" id="username" placeholder="Enter your name" maxlength="20">
             <button onclick="startGame()">Start Quiz</button>
             
@@ -22,21 +35,64 @@
                 <div id="top-scores">Loading...</div>
             </div>
         </div>
-
-        <!-- GAME SCREEN -->
-        <div id="game-screen" class="screen">
-            <div class="header">
-                <span>Player: <strong id="player-name">-</strong></span>
-                <span>Score: <strong id="score">0</strong></span>
-                <span>Time: <strong id="timer">10</strong>s</span>
+        
+        <!-- COUNTDOWN SCREEN -->
+        <div id="countdown-screen" class="screen">
+            <div class="countdown-content">
+                <h1>Get Ready!</h1>
+                <div id="countdown-number" class="countdown-number">3</div>
+                <p>First question starting in...</p>
             </div>
-
-            <div class="question-box">
-                <img id="question-image" src="" alt="">
-                <div id="question-text" class="question-text"></div>
-            </div>
-            <div id="answers" class="answers"></div>
         </div>
+
+    
+       <!-- GAME SCREEN -->
+<div id="game-screen" class="screen">
+    <div class="header">
+        <div class="header-top">
+            <span>Player: <strong id="player-name">-</strong></span>
+            <span>Score: <strong id="score">0</strong></span>
+            <span>Time: <strong id="timer">10</strong>s</span>
+        </div>
+        <div class="header-bottom">
+            <div class="progress-info">
+                <span class="progress-text">Progress: <span id="progress-text">0/0</span></span>
+                <span class="percentage-display">Score: <span id="percentage-display">0%</span></span>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="question-box">
+        <img id="question-image" src="" alt="">
+        <div id="question-text" class="question-text"></div>
+    </div>
+    <div id="answers" class="answers"></div>
+</div>
+        <!-- RESULTS REVIEW SCREEN -->
+<div id="results-review-screen" class="screen">
+    <div class="review-content">
+        <h1>Quiz Complete! 📊</h1>
+        <div class="score-display">
+            <h2>Your Score: <span id="review-score">0</span> points</h2>
+            <h3>Percentage: <span id="review-percentage">0%</span></h3>
+            <p id="review-summary"></p>
+        </div>
+        
+        <div class="wrong-answers-section">
+            <h3>Questions Review:</h3>
+            <div id="wrong-answers-list" class="wrong-answers-list">
+                <!-- Wrong answers will be displayed here -->
+            </div>
+        </div>
+        
+        <div class="review-buttons">
+            <button onclick="showFinalResults()">Continue to Leaderboard</button>
+        </div>
+    </div>
+</div>
 
         <!-- RESULTS SCREEN -->
         <div id="results-screen" class="screen">
@@ -56,9 +112,10 @@
         </div>
     </div>
 
-    <!-- Load local questions first, then our script -->
-     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Load scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="config.js"></script>
-    <script src="script.js" defer></script>
+    <script src="game.js"></script> <!-- CHANGED: Load game.js instead of script.js -->
 </body>
 </html>
